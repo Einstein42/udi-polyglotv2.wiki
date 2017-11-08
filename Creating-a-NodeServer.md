@@ -15,13 +15,16 @@ The [Python 3 API Module](https://github.com/Einstein42/udi-polyglot-interface) 
 Any folder under the ~/.polyglot/nodeservers/ folder is scanned for the files 'server.json' and 'profile.zip'. These two files are required for Polyglot to recognize it as a NodeServer.
 
 #### server.json
+
+The server.json is the description and data for your NodeServer. The important fields are: name, executable and optionally install.
+
 ```
 {
-    **"name": "LiFX",**
+    "name": "LiFX",**
     "docs": "https://www.lifx.com",
     "type": "python3",
-    **"executable": "lifx-poly.py",**
-    **"install": "install.sh",**
+    "executable": "lifx-poly.py",**
+    "install": "install.sh",**
     "description": "Add LIFX control to the ISY994.",
     "notice": "\"LIFX\" is trademarked., see http://www.lifx.com for more information. This Node Server is neither developed by nor endorsed by LIFX.",
     "credits": [
@@ -35,6 +38,9 @@ Any folder under the ~/.polyglot/nodeservers/ folder is scanned for the files 's
         }
     ]
 }
-
 ```
+When you distribute your NodeServer make sure that the executable and install files are bash run-able (aka shebang'd) and that they are chmod 755 (or +x). This allows Polyglot to run them correctly. To test this just run your install script. `./install.sh` should work. 
 
+#### profile.zip
+
+The profile.zip file is the node definitions that ISY expects for any node added to it. [Here is the documentation from UDI](http://www.universal-devices.com/developers/wsdk/5.0.0/ISY-WS-SDK-Node-Server.pdf). You must have the nls, editors, and nodedefs created using that format. Look at [the LiFX profile.zip](https://github.com/Einstein42/udi-lifx-poly/raw/master/profile.zip) as an example. 
