@@ -1,0 +1,40 @@
+# Create a NodeServer
+
+Polyglot itself is a middleware application that integrates 3rd party devices directly into the ISY. It itself doesn't not speak to these 3rd party devices directly. That is accomplished by plugins otherwise known as NodeServers. Each NodeServer can do any number of things and have many individual nodes. For this example we are going to use the [LiFX NodeServer](https://github.com/Einstein42/udi-lifx-poly) as an example. In this guide we will walk through creating the LiFX NodeServer from the beginning of development all the way through making it available in the NodeServer store on Polyglot. It is important to note that with Polyglot version 2 the MQTT protocol is used as the IPC(inter-process communication). This allows for us to have NodeServers that are NOT local to Polyglot itself. While this is very powerful, most of you will still typically run the NodeServers locally to Polyglot. If you install a NodeServer via the Store, then it will be run locally.
+
+## Getting Started
+
+Currently in the works is an API for several different languages, however currently the Python3 API is the only fully functional module. That being said, I will outline the IPC communication standards here that you are welcome to replicate in any language as needed.
+
+Python 3.5+ was chosen specifically to mirror the async nature of this type of application. Python 3.5 comes with similar asynchronous co-routines that Polyglot itself has, and it also avoids the silly Python2 endless loops that can kill CPU's. 
+
+The [Python 3 API Module](https://github.com/Einstein42/udi-polyglot-interface) is available for your assistance. 
+
+### Create the NodeServer folder
+
+Any folder under the ~/.polyglot/nodeservers/ folder is scanned for the files 'server.json' and 'profile.zip'. These two files are required for Polyglot to recognize it as a NodeServer.
+
+#### server.json
+```
+{
+    **"name": "LiFX",**
+    "docs": "https://www.lifx.com",
+    "type": "python3",
+    **"executable": "lifx-poly.py",**
+    **"install": "install.sh",**
+    "description": "Add LIFX control to the ISY994.",
+    "notice": "\"LIFX\" is trademarked., see http://www.lifx.com for more information. This Node Server is neither developed by nor endorsed by LIFX.",
+    "credits": [
+        {
+            "title": "polylifx: A Python library for LIFX",
+            "author": "James Milne (Einstein.42)",
+            "version": "0.1.6",
+            "date": "November 8, 2017",
+            "source": "https://github.com/Einstein42/lifx-nodeserver",
+            "license": "https://github.com/Einstein42/lifx-nodeserver/blob/master/LICENSE"
+        }
+    ]
+}
+
+```
+
