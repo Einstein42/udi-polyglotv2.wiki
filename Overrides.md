@@ -36,4 +36,7 @@ MONGO_URI='mongodb://localhost:27017/'
 
 # Secret is the key used to encrypt the passwords (and future MQTT data) in the database.
 SECRET='udi-polyglot'
+
+# To enable debug logging set the NODE_ENV override to 'development'
+NODE_ENV='development'
 ```
