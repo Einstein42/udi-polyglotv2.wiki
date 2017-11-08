@@ -45,7 +45,7 @@ When you distribute your NodeServer make sure that the executable and install fi
 
 The profile.zip file is the node definitions that ISY expects for any node added to it. [Here is the documentation from UDI](http://www.universal-devices.com/developers/wsdk/5.0.0/ISY-WS-SDK-Node-Server.pdf). You must have the nls, editors, and nodedefs created using that format. Look at [the LiFX profile.zip](https://github.com/Einstein42/udi-lifx-poly/raw/master/profile.zip) as an example. 
 
-### install script
+#### install script
 
 The install script is located in the main directory and named in the server.json properties. This script should be +x or chmod 755 when distributed. Polyglot will automatically run this script after the NodeServer is installed via the Store. If the NodeServer is installed manually it must be run manually before being added to Polyglot. For the LiFX NodeServer example, we need to have several modules installed in Python for the NodeServer to function properly.
 
@@ -65,3 +65,21 @@ paho-mqtt>=1.3.0
 polyinterface>=1.0.5
 python-dotenv>=0.6.4
 ```
+
+#### executable
+
+The executable property in the server.json is run via bash in a separate process directly via Polyglot (on local NodeServers) after the install process has completed and the profile.zip has been installed. The shebang (first line of a bash script) is what is called the interpreter for the program. In this case we are using Python 3. So the first line of the executable file 'lifx-poly.py' is 
+```
+#!/usr/bin/env python3
+```
+This is one of the ways Polyglot allows for language agnosticism in it's NodeServers.
+
+#### Writing the Code
+
+Jump over to the [polyinterface README](https://github.com/Einstein42/udi-polyglot-interface/blob/master/README.md) to see how to use the Python 3 API.
+
+### You built your NodeServer, now what?
+
+Now you have your NodeServer built, everything works fine. Time to add it to Polyglot! 
+
+Login to Polyglot.
