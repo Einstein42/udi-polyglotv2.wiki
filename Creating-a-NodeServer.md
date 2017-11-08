@@ -44,3 +44,24 @@ When you distribute your NodeServer make sure that the executable and install fi
 #### profile.zip
 
 The profile.zip file is the node definitions that ISY expects for any node added to it. [Here is the documentation from UDI](http://www.universal-devices.com/developers/wsdk/5.0.0/ISY-WS-SDK-Node-Server.pdf). You must have the nls, editors, and nodedefs created using that format. Look at [the LiFX profile.zip](https://github.com/Einstein42/udi-lifx-poly/raw/master/profile.zip) as an example. 
+
+### install script
+
+The install script is located in the main directory and named in the server.json properties. This script should be +x or chmod 755 when distributed. Polyglot will automatically run this script after the NodeServer is installed via the Store. If the NodeServer is installed manually it must be run manually before being added to Polyglot. For the LiFX NodeServer example, we need to have several modules installed in Python for the NodeServer to function properly.
+
+So our install.sh looks like this. I'm telling python 3's pip program to install all the modules in the requirements.txt file at the user level (not globally). Keep in mind this script does NOT run as root.
+
+```
+#!/usr/bin/env bash
+pip3 install -r requirements.txt --user
+```
+
+The requirements.txt that the install script references is created by doing `pip freeze > requirements.txt` in your project folder directory. These should typically be developed in a virtual environment (venv) to make things nice and clean. These are the python requirements for the LiFX NodeServer.
+```
+bitstring==3.1.5
+click==6.7
+lifxlan>=1.1.5
+paho-mqtt>=1.3.0
+polyinterface>=1.0.5
+python-dotenv>=0.6.4
+```
