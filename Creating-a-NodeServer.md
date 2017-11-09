@@ -84,28 +84,37 @@ Now you have your NodeServer built, everything works fine. Time to add it to Pol
 
 
 Open Polyglot:
+
 ![](https://github.com/Einstein42/udi-polyglotv2/raw/master/docs/images/home.PNG)
 
 Login to Polyglot:
+
 ![](https://github.com/Einstein42/udi-polyglotv2/raw/master/docs/images/login.PNG)
 
-Click on Add NodeServer:
+Click on Add NodeServer. Choose type Local, and then you will see a drop down list of all installed NodeServers found by Polyglot. This refreshes every time the page is loaded. Then choose a Profile Number to install it into. You will only see available Profile Numbers. If the ISY already has a slot filled, it will not be available. 
+
 ![](https://github.com/Einstein42/udi-polyglotv2/raw/master/docs/images/addnodeserver.PNG)
 
 Confirm that the ISY will reboot. This step automatically uploads the profile.zip from the NodeServer folder to the ISY and reboots it to take effect. No manual steps required.
+
 ![](https://github.com/Einstein42/udi-polyglotv2/raw/master/docs/images/reboot.PNG)
 
 Wait 60 seconds for the ISY to reboot. Then Polyglot automatically starts the NodeServer via the executable property in the server.json
+
 ![](https://github.com/Einstein42/udi-polyglotv2/raw/master/docs/images/dashboard.PNG)
 
 Watch the log file in real time via the Log button on the Navigation bar.
+
 ![](https://github.com/Einstein42/udi-polyglotv2/raw/master/docs/images/polylog.PNG)
 
 Once the NodeServer starts. Check the Dashboard again. Notice it now says connected and shows how many sub-nodes it has.
+
 ![](https://github.com/Einstein42/udi-polyglotv2/raw/master/docs/images/dashboard_connected.PNG)
 
 Click on Details then Nodes and see real time information on the nodes themselves.
+
 ![](https://github.com/Einstein42/udi-polyglotv2/raw/master/docs/images/details.PNG)
 
 Click on Log in the details page to see the real-time log for the NodeServer itself.
+
 ![](https://github.com/Einstein42/udi-polyglotv2/raw/master/docs/images/nslog.PNG)
