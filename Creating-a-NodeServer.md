@@ -83,3 +83,4 @@ Jump over to the [polyinterface README](https://github.com/Einstein42/udi-polygl
 Now you have your NodeServer built, everything works fine. Time to add it to Polyglot! 
 
 Login to Polyglot.
+![](https://i.imgur.com/TWtd9bP.png)
