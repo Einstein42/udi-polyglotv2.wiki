@@ -118,3 +118,7 @@ Click on Details then Nodes and see real time information on the nodes themselve
 Click on Log in the details page to see the real-time log for the NodeServer itself.
 
 ![](https://github.com/Einstein42/udi-polyglotv2/raw/master/docs/images/nslog.PNG)
+
+Away you go. If you are troubleshooting, you can tail the log file in ~/.polyglot/nodeserver/<name>/logs/debug.log or watch it live in the Polyglot frontend. You can start, stop or restart, the NodeServer under Details > Control.
+
+Good luck!
